@@ -61,7 +61,7 @@ omarchy bar set io.github.dankestrick.omajournal vaultPath "/path/to/your vault"
 | `w` | switch which day weeks start on |
 | `Esc` | close |
 
-to open the calendar on a day from a script: `qs ipc -p "$OMARCHY_PATH/shell" call omarchy.clock day 2026-10-19`
+to open the calendar on a day from a script: `qs ipc -p "$OMARCHY_PATH/shell" call io.github.dankestrick.omajournal day 2026-10-19`
 
 ## Permissions and safety
 

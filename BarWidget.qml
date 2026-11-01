@@ -106,8 +106,21 @@ BarWidget {
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
-  onBarChanged: injectPanel()
+  // Registration waits one turn. The bar injects `bar` and `moduleName`
+  // after this object is complete, and reading moduleWidgets any sooner
+  // both claims the target too early and re-enters the slot's activeItem.
+  property bool ipcReady: false
+
+  function armIpc() {
+    root.ipcReady = true
+  }
+
+  onBarChanged: {
+    root.injectPanel()
+    Qt.callLater(root.armIpc)
+  }
   onSettingsChanged: injectPanel()
+  Component.onCompleted: Qt.callLater(function() { Qt.callLater(root.armIpc) })
 
   SystemClock {
     id: clock
@@ -127,7 +140,21 @@ BarWidget {
   }
 
   IpcHandler {
-    target: "omarchy.clock"
+    target: "io.github.dankestrick.omajournal"
+    // One widget is built per monitor, and a target can have one handler.
+    // The first live instance owns it. moduleWidgets() is read here so the
+    // next instance takes over when that monitor goes away. A missing bar
+    // keeps the handler on, so a lone widget still answers.
+    enabled: {
+      if (!root.ipcReady)
+        return false
+      if (!root.bar || typeof root.bar.moduleWidgets !== "function")
+        return true
+      var items = root.bar.moduleWidgets(root.moduleName)
+      if (!items || items.length === 0)
+        return true
+      return items[0] === root
+    }
 
     function refresh(): void { root.broadcast("refresh") }
     function cycleFormat(): void { root.cycleFormat() }

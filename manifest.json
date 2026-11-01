@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.dankestrick.omajournal",
   "name": "OmaJournal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Dankestrick",
   "license": "MIT",
   "description": "Omarchy's bar clock with your Obsidian daily notes: the same dots Obsidian's calendar shows, and each day's to-dos and journal one click away.",
